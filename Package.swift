@@ -12,10 +12,6 @@ let package = Package(
         .library(name: "EverywhereCore", targets: ["EverywhereCore"]),
     ],
     targets: [
-        .binaryTarget(
-            name: "EverywhereCore",
-            url: "https://github.com/NodePassProject/EverywhereCore/releases/download/v2026.11.28/EverywhereCore-v2026.11.28.xcframework.zip",
-            checksum: "ee0b1ed45e12575a5226570d07753ed8915406bd28f22a91e0721ac534bd96e4"
-        ),
+        .binaryTarget(name: "EverywhereCore", path: "EverywhereCore.xcframework"),
     ]
 )
