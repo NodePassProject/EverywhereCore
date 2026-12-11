@@ -1,6 +1,6 @@
 module github.com/argsment/everywhere/everywherecore
 
-go 1.26.0
+go 1.27
 
 require (
 	github.com/metacubex/mihomo v1.19.34
