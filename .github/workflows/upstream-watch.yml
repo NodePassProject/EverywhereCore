@@ -51,14 +51,15 @@ jobs:
           set -euo pipefail
 
           latest() {
-            curl -sSf "https://proxy.golang.org/$1/@latest" | jq -r '.Version'
+            TAG_NAME=$(curl -sSf "https://api.github.com/repos/$1/releases/latest" | jq -r '.tag_name')
+            curl -sSf "https://api.github.com/repos/$1/git/ref/tags/$TAG_NAME" | jq -r '.object.sha'
           }
 
           current() { go list -m -f '{{.Version}}' "$1"; }
 
-          mihomo_latest=$(latest github.com/metacubex/mihomo)
-          singbox_latest=$(latest github.com/sagernet/sing-box)
-          xray_latest=$(latest github.com/xtls/xray-core)
+          mihomo_latest=$(latest metacubex/mihomo)
+          singbox_latest=$(latest sagernet/sing-box)
+          xray_latest=$(latest xtls/xray-core)
 
           mihomo_current=$(current github.com/metacubex/mihomo)
           singbox_current=$(current github.com/sagernet/sing-box)
