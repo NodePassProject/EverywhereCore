@@ -138,6 +138,7 @@ func (p *singBoxPlatform) NetworkInterfaces() ([]adapter.NetworkInterface, error
 }
 
 func (p *singBoxPlatform) UnderNetworkExtension() bool              { return true }
+func (p *singBoxPlatform) UnderAppStore() bool                      { return true }
 func (p *singBoxPlatform) NetworkExtensionIncludeAllNetworks() bool { return false }
 
 func (p *singBoxPlatform) ClearDNSCache()                       {}
