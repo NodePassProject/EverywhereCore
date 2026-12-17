@@ -52,7 +52,9 @@ jobs:
 
           latest() {
             TAG_NAME=$(curl -sSf "https://api.github.com/repos/$1/releases/latest" | jq -r '.tag_name')
-            curl -sSf "https://api.github.com/repos/$1/git/ref/tags/$TAG_NAME" | jq -r '.object.sha'
+            local revision
+            revision=$(curl -sSf "https://api.github.com/repos/$1/git/ref/tags/$TAG_NAME" | jq -r '.object.sha') || return
+            go list -m -f '{{.Version}}' "github.com/$1@$revision"
           }
 
           current() { go list -m -f '{{.Version}}' "$1"; }
